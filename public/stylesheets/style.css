@@ -1,0 +1,131 @@
+/* General page layout */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #F4F7F5;
+    font-family: Arial, sans-serif;
+    color: #14241E;
+}
+
+/* Keep the footer at the bottom */
+main {
+    flex: 1;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #14241E !important;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 28px;
+    font-weight: bold;
+    color: #82DCAA !important;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #82DCAA !important;
+}
+
+/* Homepage hero section */
+.hero {
+    background: linear-gradient(135deg, #14241E, #278353);
+    color: white;
+    border-radius: 12px;
+    padding: 75px 30px;
+    margin-top: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+/* Homepage feature cards */
+.feature-card {
+    background-color: white;
+    border: 1px solid #DCE5DF;
+    border-radius: 10px;
+    padding: 30px 20px;
+    height: 100%;
+}
+
+.feature-card h3 {
+    color: #278353;
+    font-size: 22px;
+}
+
+/* Page headings */
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-weight: bold;
+}
+
+/* Primary buttons */
+.btn-success {
+    background-color: #278353;
+    border-color: #278353;
+}
+
+.btn-success:hover {
+    background-color: #1E6942;
+    border-color: #1E6942;
+}
+
+/* Workout table */
+.workout-table {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.table thead th {
+    background-color: #14241E;
+    color: white;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Workout forms */
+.workout-form {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #DCE5DF;
+    border-radius: 10px;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+/* Shared footer */
+footer {
+    background-color: #14241E !important;
+}
+
+footer p {
+    font-size: 14px;
+}

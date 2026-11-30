@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<!-- Workout directory heading -->
+<div class="page-heading">
+    <h1>My Workouts</h1>
+
+    <p>View and manage your workout records.</p>
+
+    <a href="/workouts/add" class="btn btn-success">
+        + Add Workout
+    </a>
+</div>
+
+<!-- Display all workouts in a table -->
+<% if (workouts.length > 0) { %>
+
+    <div class="workout-table table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Exercise</th>
+                    <th>Muscle Group</th>
+                    <th>Sets</th>
+                    <th>Repetitions</th>
+                    <th>Weight (kg)</th>
+                    <th>Date</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% workouts.forEach(function(workout) { %>
+                    <tr>
+                        <td><%= workout.exerciseName %></td>
+                        <td><%= workout.muscleGroup %></td>
+                        <td><%= workout.sets %></td>
+                        <td><%= workout.reps %></td>
+                        <td><%= workout.weight %></td>
+                        <td><%= workout.workoutDate.toISOString().split('T')[0] %></td>
+                        <td><%= workout.notes %></td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="/workouts/edit/<%= workout._id %>"
+                                    class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <!-- Confirm before deleting a workout -->
+                                <form action="/workouts/delete/<%= workout._id %>"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+    </div>
+
+<% } else { %>
+
+    <div class="alert alert-info">
+        No workouts found. Add your first workout!
+    </div>
+
+<% } %>
+
+<%- include('../partials/footer') %>

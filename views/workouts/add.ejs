@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<!-- Page heading -->
+<div class="page-heading text-center">
+    <h1>Add Workout</h1>
+    <p>Enter your exercise information below.</p>
+</div>
+
+<!-- Form for creating a workout -->
+<form action="/workouts/add" method="POST" class="workout-form">
+
+    <div class="mb-3">
+        <label for="exerciseName" class="form-label">
+            Exercise Name
+        </label>
+        <input type="text" id="exerciseName"
+            name="exerciseName" class="form-control"
+            placeholder="e.g. Bench Press" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="muscleGroup" class="form-label">
+            Muscle Group
+        </label>
+        <select id="muscleGroup" name="muscleGroup"
+            class="form-select" required>
+
+            <option value="">Select Muscle Group</option>
+            <option value="Chest">Chest</option>
+            <option value="Back">Back</option>
+            <option value="Shoulders">Shoulders</option>
+            <option value="Arms">Arms</option>
+            <option value="Legs">Legs</option>
+            <option value="Core">Core</option>
+            <option value="Other">Other</option>
+
+        </select>
+    </div>
+
+    <!-- Exercise measurements -->
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <label for="sets" class="form-label">Sets</label>
+            <input type="number" id="sets" name="sets"
+                class="form-control" min="1" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="reps" class="form-label">Repetitions</label>
+            <input type="number" id="reps" name="reps"
+                class="form-control" min="1" required>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="weight" class="form-label">Weight (kg)</label>
+            <input type="number" id="weight" name="weight"
+                class="form-control" min="0" step="0.1" required>
+        </div>
+
+    </div>
+
+    <div class="mb-3">
+        <label for="workoutDate" class="form-label">
+            Workout Date
+        </label>
+        <input type="date" id="workoutDate" name="workoutDate"
+            class="form-control" required>
+    </div>
+
+    <div class="mb-4">
+        <label for="notes" class="form-label">Notes</label>
+        <textarea id="notes" name="notes" class="form-control"
+            rows="4" placeholder="Additional workout details..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Workout
+    </button>
+
+    <a href="/workouts" class="btn btn-outline-secondary">
+        Cancel
+    </a>
+
+</form>
+
+<%- include('../partials/footer') %>
